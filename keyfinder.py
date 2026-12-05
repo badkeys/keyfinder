@@ -542,7 +542,10 @@ def findkeys(data, perr=None, usebk=False, verbose=False):
                 # UnsupportedAlgorithm: unusual curves etc. (e.g. secp224k1)
                 except (ValueError, TypeError, UnsupportedAlgorithm):
                     continue
-                ckeys.append(ckey)
+                if isinstance(ckey, serialization.MLDSA44Ed25519PrivateKey):
+                    ckeys.extend((ckey._mldsa_key, ckey._ed25519_key))
+                else:
+                    ckeys.append(ckey)
                 break
             if not ckey:
                 writeperr(perr, pkey, phash, verbose=verbose)
