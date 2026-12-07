@@ -22,7 +22,8 @@ import requests
 import urllib3
 from cryptography.exceptions import InvalidSignature, UnsupportedAlgorithm
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed448, ed25519, rsa, x448, x25519
+from cryptography.hazmat.primitives.asymmetric import (dsa, ec, ed448, ed25519, mldsa, rsa, x448,
+                                                       x25519)
 
 havebk = True
 try:
@@ -334,6 +335,30 @@ def getjwk(kstr):
         if nums.x != x:
             return False
         return eckey
+
+    if ({"pub", "priv", "alg"} <= j.keys() and isinstance(j["pub"], str)
+            and isinstance(j["priv"], str) and isinstance(j["alg"], str)):
+        try:
+            jpriv = ub64tobin(j["priv"])
+            jpub = ub64tobin(j["pub"])
+        except binascii.Error:
+            return False
+        if len(jpriv) != 32:
+            return False
+        if j["alg"] == "ML-DSA-44":
+            mkey = mldsa.MLDSA44PrivateKey.from_seed_bytes(jpriv)
+        elif j["alg"] == "ML-DSA-65":
+            mkey = mldsa.MLDSA65PrivateKey.from_seed_bytes(jpriv)
+        elif j["alg"] == "ML-DSA-87":
+            mkey = mldsa.MLDSA87PrivateKey.from_seed_bytes(jpriv)
+        else:
+            return False
+        pubkey = mkey.public_key().public_bytes(serialization.Encoding.Raw,
+                                                serialization.PublicFormat.Raw)
+        if pubkey != jpub:
+            return False
+        return mkey
+
     return False
 
 
