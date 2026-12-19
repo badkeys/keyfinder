@@ -31,6 +31,8 @@ Bugs:
   https://github.com/pyca/cryptography/issues/14084)
 * [cryptography.exceptions.InternalError with fuzzing example from gnutls](
   https://github.com/pyca/cryptography/issues/15061)
+* [InternalError on x25519,x448,ed25519,ed448 private key parsing with wrong key
+  length](https://github.com/pyca/cryptography/issues/16238)
 
 Improvements / feature requests:
 
@@ -55,7 +57,8 @@ binwalk
 binwalk-ng
 ==========
 
-* [Out of memory or very long runtime on some Android images](https://github.com/binwalk-ng/binwalk-ng/issues/89)
+* [Out of memory or very long runtime on some Android images](
+  https://github.com/binwalk-ng/binwalk-ng/issues/89)
 
 other
 =====
