@@ -154,6 +154,8 @@ def getdnsseckey(kstr):
     for kline in kstr.split("\n")[1:]:
         if kline.startswith(("Created", DNSPRE)):
             break
+        if kline == "":
+            break
         if ":" in kline:
             ikey = kline.split(":", 1)[0].strip()
             if ikey in kdata:  # if we see same value type multiple times, we want only the first
@@ -210,6 +212,11 @@ def getdnsseckey(kstr):
             if len(ecbin) != 57:
                 return False
             return ed448.Ed448PrivateKey.from_private_bytes(ecbin)
+        if algid == 18:
+            # https://datatracker.ietf.org/doc/html/draft-westerbaan-dnssec-mldsa-04
+            if len(ecbin) != 32:
+                return False
+            return mldsa.MLDSA44PrivateKey.from_seed_bytes(ecbin)
     return False
 
 
