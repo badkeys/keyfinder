@@ -466,7 +466,7 @@ def getputtykey(kstr):
     if curve:
         d = int.from_bytes(privval[0], "big")
         try:
-            return ec.derive_private_key(d, ec.SECP256R1())
+            return ec.derive_private_key(d, curve)
         except ValueError:
             return None
 
