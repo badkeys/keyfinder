@@ -572,7 +572,8 @@ def findkeys(data, perr=None, usebk=False, verbose=False):
                 # ValueError: various key parsing issues
                 # TypeError: missing password
                 # UnsupportedAlgorithm: unusual curves etc. (e.g. secp224k1)
-                except (ValueError, TypeError, UnsupportedAlgorithm):
+                # NotImplementedError: compressed curve points
+                except (ValueError, TypeError, UnsupportedAlgorithm, NotImplementedError):
                     continue
                 if isinstance(ckey, serialization.MLDSA44Ed25519PrivateKey):
                     ckeys.extend((ckey._mldsa_key, ckey._ed25519_key))
