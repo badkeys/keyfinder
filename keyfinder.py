@@ -270,7 +270,7 @@ def getjwk(kstr):
         # RFC 7517 uses multiline base64 for values, standard JSON
         # cannot parse this, therefore, remove newlines
         j = json.loads(kstr.replace("\n", ""))
-    except json.decoder.JSONDecodeError:
+    except (json.decoder.JSONDecodeError, ValueError):
         return False
     if not isinstance(j, dict):
         return False
